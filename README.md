@@ -2,6 +2,8 @@
 
 Groupwise affine quantization and fused Metal matrix-vector kernels for single vectors and small batches. The optional calibration tool allocates a fixed INT8 row budget using observed model activations. [FluxInfer](https://github.com/kamaalg/FluxInfer) includes an integration check for the single-vector Metal kernel.
 
+The [SwiGLU benchmark](#mixed-precision-swiglu-on-apple-silicon) compares two large projections together and checks the result inside all 32 SmolLM2 MLPs. With 256-token windows on an M3 Pro, fusion reduced full-model scoring time by 4.5% versus stacked, compiled MLX at the same parameter size.
+
 ## Run on Apple Silicon
 
 Python 3.13 and Metal access are required to reproduce the recorded runs. The synthetic benchmark and tests need no language model. For just those, install with `uv pip install '.[test]'` instead of the lock file and package steps below.
@@ -17,6 +19,61 @@ MODEL=.models/SmolLM2-360M-Instruct
 hf download mlx-community/SmolLM2-360M-Instruct --revision 5d5e6fee5beb5d4d4d85e2203ef23e1230a9aac7 --local-dir "$MODEL"
 python -m quantforge.calibration --model "$MODEL" --layer 0 --fraction 0.25
 python -m quantforge.calibration --model "$MODEL" --all-layers --fraction 0.25
+```
+
+## Mixed-precision SwiGLU on Apple Silicon
+
+[Apple describes using latency and power measurements to guide per-operation precision](https://machinelearning.apple.com/research/introducing-apple-foundation-models). QuantForge tests a related question on an M3 Pro. How much of the overhead of mixed INT4/INT8 weights can we eliminate while keeping the row assignments fixed? The measurements below cover time, parameter bytes and numerical quality. They do not measure power.
+
+The two SwiGLU projections share one activation tensor. [MixedSwiGLU](quantforge/swiglu.py) stacks their INT4 partitions and their INT8 partitions independently. Two native MLX quantized matmuls replace four. A [Metal kernel](quantforge/swiglu.metal) reads both row permutations, applies SiLU to the gate, multiplies by the up projection and writes the result in original order. It avoids intermediate concatenation and gather arrays. The original FP32 projection kernel remains available separately.
+
+```python
+import mlx.core as mx
+from quantforge.mixed import calibrate
+from quantforge.swiglu import MixedSwiGLU
+
+gate = calibrate(gate_weights, len(gate_weights)//4, calibration_inputs)
+up = calibrate(up_weights, len(up_weights)//4, calibration_inputs)
+pair = MixedSwiGLU(gate, up)
+project = mx.compile(lambda x: pair(x))  # keep weights immutable
+hidden = project(x)  # FP16 inputs with shape [..., input_features]
+```
+
+### Whole-model scoring
+
+The [evaluation](quantforge/swiglu_eval.py) replaces only the gate and up projections in every MLP of SmolLM2-360M-Instruct. All paths use FP16 activations, identical inputs and the same remaining dense layers. The mixed paths share the same activation-ranked 25% INT8 allocation and group size 64. The separate, stacked and fused paths each compile the gate/up computation. Stacked MLX uses the same packed layout as fusion, followed by MLX concatenation, gather and SwiGLU.
+
+Median wall time for 4,096 WikiText-2 next-token predictions includes model execution, loss and accuracy computation. One warmup precedes four rotated passes. Calibration, compilation and tokenization are excluded. Each block starts a fresh context, so compare perplexity within a column. This is a scoring workload, distinct from autoregressive generation.
+
+| Path | Parameters (MB) | 32-token time | Perplexity (32) | 256-token time | Perplexity (256) | Top-1 (256) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dense FP16 | 723.64 | 1.701 s | 71.270 | 0.713 s | 21.472 | 41.67% |
+| Separate MLX | 517.86 | 1.782 s | 71.965 | 0.807 s | 21.889 | 41.21% |
+| Stacked MLX | 517.86 | 1.643 s | 71.956 | 0.799 s | 21.887 | 41.16% |
+| QuantForge fused | 517.86 | 1.580 s | 71.971 | 0.762 s | 21.888 | 41.19% |
+
+Fusion saved 3.8% versus stacked MLX at [32 tokens](results/swiglu-32-m3-pro.json) and 4.5% at [256 tokens](results/swiglu-compiled-m3-pro.json). Dense FP16 won at 256 tokens and used 205.78 MB more parameter storage. The mixed model used 28.4% fewer parameter bytes and lost 0.49 percentage points of top-1 accuracy at 256 tokens. MB counts parameters in decimal units, excluding temporary buffers and other copies retained by the benchmark. The [initial eager run](results/swiglu-quality-m3-pro.json) uses three passes and a separate MLX baseline.
+
+### Operator measurements
+
+[Run one](results/swiglu-m3-pro.json) and [run two](results/swiglu-repeat-m3-pro.json) each include 60 synchronized timings per path after six warmups in rotating order. Synthetic gate and up weights are independent normal samples scaled by the inverse square root of their input width to avoid FP16 overflow. Inputs used for timing are separate from calibration. Each 8,192-square pair has over 134 million weights.
+
+| Pair size and batch | Stacked MLX, run 1 | Fused, run 1 | Stacked MLX, run 2 | Fused, run 2 |
+| --- | ---: | ---: | ---: | ---: |
+| 4,096² × 128 | 2.002 ms | 1.977 ms | 1.992 ms | 1.941 ms |
+| 8,192² × 4 | 0.997 ms | 1.009 ms | 0.980 ms | 0.951 ms |
+| 8,192² × 64 | 3.746 ms | 3.690 ms | 3.842 ms | 3.722 ms |
+| 8,192² × 128 | 7.049 ms | 6.949 ms | 7.275 ms | 7.114 ms |
+
+Large-matrix differences were small. The winner changed between runs at 8,192² × 4. On real gate/up pairs with 94 calibration tokens and 85 separate evaluation tokens, fusion beat stacked MLX on 30 of 32 layers and 29 of 32 layers, respectively. Maximum relative L2 error against separate mixed MLX was below 0.00030 across these layers. This measures execution differences on identical quantized weights. The whole-model table shows the quality cost relative to dense weights.
+
+After the setup above, use the [WikiText preparation steps](#reproduce-the-quality-measurement) to create `.models/wiki.txt`.
+
+```sh
+python -m quantforge.swiglu --model "$MODEL" --size 4096 8192 --repeats 60
+python -m quantforge.swiglu_eval --model "$MODEL" --text .models/wiki.txt --block 32
+python -m quantforge.swiglu_eval --model "$MODEL" --text .models/wiki.txt --block 256
+python -m quantforge.swiglu_eval --model "$MODEL" --text .models/wiki.txt --eager --repeats 3
 ```
 
 ## Larger matrices and batches

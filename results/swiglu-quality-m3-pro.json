@@ -1,0 +1,52 @@
+{
+  "model": ".models/SmolLM2-360M-Instruct",
+  "device": "Apple M3 Pro",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "precision": "fp16",
+  "text_sha256": "cb700e96eb44e3c39a4dd0cfd811896a7eef67cbf8c1d2c4b5739a3449a34386",
+  "scored_tokens": 4096,
+  "block": 256,
+  "repeats": 3,
+  "layers": 32,
+  "group": 64,
+  "fraction": 0.25,
+  "results": {
+    "dense": {
+      "seconds": [
+        0.7074614998418838,
+        0.7051114169880748,
+        0.690094375051558
+      ],
+      "nll": 3.0667634904384613,
+      "perplexity": 21.472294805051188,
+      "top1_accuracy": 0.416748046875,
+      "model_bytes": 723642240,
+      "median_seconds": 0.7051114169880748
+    },
+    "mlx": {
+      "seconds": [
+        0.7932683748658746,
+        0.8058122498914599,
+        0.7836861659307033
+      ],
+      "nll": 3.0859676748514175,
+      "perplexity": 21.888637681394915,
+      "top1_accuracy": 0.412109375,
+      "model_bytes": 517859200,
+      "median_seconds": 0.7932683748658746
+    },
+    "fused": {
+      "seconds": [
+        0.7631907078903168,
+        0.7629739579278976,
+        0.7644709579180926
+      ],
+      "nll": 3.0859389901161194,
+      "perplexity": 21.88800982062204,
+      "top1_accuracy": 0.411865234375,
+      "model_bytes": 517859200,
+      "median_seconds": 0.7631907078903168
+    }
+  }
+}
