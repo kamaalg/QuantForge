@@ -1,6 +1,6 @@
 # QuantForge
 
-Groupwise affine quantization and fused Metal matrix-vector kernels for batch-one inference. The optional calibration tool allocates a fixed INT8 row budget using observed model activations. [FluxInfer](https://github.com/kamaalg/FluxInfer) includes an integration check for the single-vector Metal kernel.
+Groupwise affine quantization and fused Metal matrix-vector kernels for single vectors and small batches. The optional calibration tool allocates a fixed INT8 row budget using observed model activations. [FluxInfer](https://github.com/kamaalg/FluxInfer) includes an integration check for the single-vector Metal kernel.
 
 ## Run on Apple Silicon
 
@@ -18,6 +18,53 @@ hf download mlx-community/SmolLM2-360M-Instruct --revision 5d5e6fee5beb5d4d4d85e
 python -m quantforge.calibration --model "$MODEL" --layer 0 --fraction 0.25
 python -m quantforge.calibration --model "$MODEL" --all-layers --fraction 0.25
 ```
+
+## Larger matrices and batches
+
+```sh
+python -m quantforge.scale --size 4096 8192 --repeats 60
+```
+
+[The batch kernel](quantforge/batch.metal) loads a packed weight word once for up to eight vectors. Each SIMD group produces one output row for those vectors, with separate FP32 accumulators. A partial tile skips missing vectors. The original single-vector kernel still handles one input. The mixed projection accepts either shape.
+
+```python
+from quantforge.mixed import calibrate
+from quantforge.metal import MixedMetalMatrix
+
+packed = calibrate(weights, high_rows=len(weights)//4, activations=calibration_inputs)
+project = MixedMetalMatrix(packed)
+y = project(x)  # MLX float16, [features] or [batch, features]
+```
+
+[Blocked calibration](quantforge/mixed.py) computes INT4 and INT8 row errors in blocks of 128 rows. Only packed candidates and scalar error differences persist across blocks. One global ranking assigns the INT8 rows, so no block receives a separate precision quota. Use `block_rows=None` to run the original full-matrix calculation.
+
+[The scale benchmark](quantforge/scale.py) uses square matrices, groups of 64, 32 calibration vectors and a 25% INT8 row budget. Separate processes record peak resident memory including inputs and the Python runtime. The benchmark checks that both methods produce identical packed words, scales, offsets and row indices for each tested input. These peak measurements include temporary allocations and differ from packed storage alone.
+
+For each batch, the baseline stacks the v0.4 single-vector results and synchronizes once. The new kernel also synchronizes once. The MLX comparison runs the same packed weights through two native quantized matrix multiplies and a gather, with FP16 outputs. The custom paths return FP32. Timings exclude calibration and initialization. Six warm-up runs precede 60 timed repetitions in rotating order.
+
+### M3 Pro scale results
+
+[Timing samples and memory measurements](results/scale-m3-pro.json) cover two matrix sizes and four batch sizes. The table gives median microseconds for the full batch. Speedup compares against repeated single-vector calls.
+
+| Matrix | Vectors | v0.4 loop | Batched Metal | MLX | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4096² | 2 | 549.4 | 363.3 | 363.2 | 1.51× |
+| 4096² | 4 | 956.0 | 489.9 | 449.8 | 1.95× |
+| 4096² | 8 | 1,753.4 | 807.0 | 494.6 | 2.17× |
+| 4096² | 16 | 1,880.0 | 676.8 | 405.4 | 2.78× |
+| 8192² | 2 | 1,001.7 | 581.6 | 581.7 | 1.72× |
+| 8192² | 4 | 2,010.1 | 887.5 | 790.6 | 2.27× |
+| 8192² | 8 | 3,539.4 | 1,088.9 | 672.7 | 3.25× |
+| 8192² | 16 | 7,214.9 | 1,510.0 | 886.1 | 4.78× |
+
+The new kernel returned the same FP32 values as the single-vector loop on all eight inputs. It ran 4.78× as fast as the loop on the largest batch. Native MLX still finished that batch faster. Compare paths within each row because system load varied over the run. These are projection timings, not whole-model throughput.
+
+| Calibration | Whole-matrix peak | Blocked peak | Reduction |
+| --- | ---: | ---: | ---: |
+| 4096² | 371.0 MiB | 158.0 MiB | 57.4% |
+| 8192² | 1,282.5 MiB | 458.2 MiB | 64.3% |
+
+Both sizes produced byte-identical packed representations under both calibration paths. Peak RSS is a single process high-water measurement per configuration.
 
 ## Fused mixed-precision matvec
 

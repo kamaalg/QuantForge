@@ -92,3 +92,55 @@ def test_invalid_output_order_is_rejected():
     packed = calibrate(np.ones((4, 64)), 1)
     with pytest.raises(ValueError, match="permutation"):
         MixedMetalMatrix(replace(packed, restore=np.array([0, 1, 1, 3])))
+
+
+@pytest.mark.parametrize("group", [32, 64, 128])
+@pytest.mark.parametrize("active", [False, True])
+def test_blocked_matches_global_selection(group, active):
+    rng = np.random.default_rng(411)
+    w = rng.normal(size=(139, group*3)).astype(np.float16)
+    w[30:70] *= 8
+    x = rng.normal(size=(17, group*3)) if active else None
+    whole = calibrate(w, 19, x, group, block_rows=None)
+    blocked = calibrate(w, 19, x, group, block_rows=13)
+    np.testing.assert_array_equal(blocked.restore, whole.restore)
+    for a, b in [(blocked.high, whole.high), (blocked.low, whole.low)]:
+        for key in ("words", "scales", "offsets"):
+            np.testing.assert_array_equal(getattr(a, key), getattr(b, key))
+
+
+def test_ties_span_blocks():
+    w = np.ones((12, 32))
+    got = calibrate(w, 3, group=32, block_rows=2)
+    assert got.restore.tolist() == [9, 10, 11] + list(range(9))
+    with pytest.raises(ValueError, match="block_rows"):
+        calibrate(w, 3, group=32, block_rows=0)
+
+
+@pytest.mark.parametrize("group", [32, 64, 128])
+@pytest.mark.parametrize("batch", [1, 2, 3, 4, 5, 8, 9, 15, 16, 17])
+def test_batched_projection_preserves_rows_and_tails(group, batch):
+    import mlx.core as mx
+    from quantforge.metal import MixedMetalMatrix
+
+    rng = np.random.default_rng(42)
+    w = rng.standard_normal((37, 3*group))
+    x = rng.standard_normal((batch, w.shape[1])).astype(np.float16)
+    mixed = calibrate(w, 11, x, group, block_rows=7)
+    op = MixedMetalMatrix(mixed)
+    actual = np.array(op(mx.array(x)))
+    assert actual.shape == (batch, 37)
+    np.testing.assert_allclose(actual, x.astype(np.float32) @ mixed.unpack().T,
+                               atol=1e-4, rtol=1e-5)
+    np.testing.assert_allclose(actual, np.stack([np.array(op(mx.array(v))) for v in x]),
+                               atol=1e-5, rtol=1e-5)
+
+
+@pytest.mark.parametrize("shape", [(0, 64), (3, 65), (1, 1, 64), ()])
+def test_rejects_invalid_batches(shape):
+    import mlx.core as mx
+    from quantforge.metal import MixedMetalMatrix
+
+    op = MixedMetalMatrix(calibrate(np.ones((8, 64)), 2))
+    with pytest.raises(ValueError, match="float16 vectors"):
+        op(mx.zeros(shape, dtype=mx.float16))
