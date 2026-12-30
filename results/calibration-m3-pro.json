@@ -1,0 +1,42 @@
+{
+  "model": ".models/SmolLM2-360M-Instruct",
+  "device": "Apple M3 Pro",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "layer": 0,
+  "shape": [
+    960,
+    2560
+  ],
+  "int8_rows": 240,
+  "group": 64,
+  "fp16_bytes": 4915200,
+  "calibration_tokens": 94,
+  "held_out_tokens": 85,
+  "results": {
+    "int4": {
+      "bytes": 1382400,
+      "compression_vs_fp16": 3.5555555555555554,
+      "relative_l2": 0.04756774753332138,
+      "max_abs_vs_unpack": 0.00011444091796875
+    },
+    "weight_ranked": {
+      "bytes": 1693440,
+      "compression_vs_fp16": 2.9024943310657596,
+      "relative_l2": 0.03335516154766083,
+      "max_abs_vs_unpack": 0.0001068115234375
+    },
+    "activation_ranked": {
+      "bytes": 1693440,
+      "compression_vs_fp16": 2.9024943310657596,
+      "relative_l2": 0.03306400030851364,
+      "max_abs_vs_unpack": 0.0001068115234375
+    },
+    "int8": {
+      "bytes": 2611200,
+      "compression_vs_fp16": 1.8823529411764706,
+      "relative_l2": 0.0027814279310405254,
+      "max_abs_vs_unpack": 0.0001068115234375
+    }
+  }
+}

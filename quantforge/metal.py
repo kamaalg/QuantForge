@@ -42,3 +42,15 @@ class MetalMatrix:
             x[None, :], self.words, scales=self.scales, biases=self.offsets,
             transpose=True, group_size=self.group, bits=self.bits,
         )[0]
+
+
+class MixedMetalMatrix:
+    """Run two homogeneous kernels, then restore the original output order."""
+
+    def __init__(self, mixed):
+        self.low = MetalMatrix(mixed.low)
+        self.high = MetalMatrix(mixed.high)
+        self.restore = mx.array(mixed.restore)
+
+    def __call__(self, x):
+        return mx.concatenate([self.low(x), self.high(x)])[self.restore]

@@ -1,0 +1,1200 @@
+{
+  "model": ".models/SmolLM2-360M-Instruct",
+  "device": "Apple M3 Pro",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "group": 64,
+  "layers": [
+    {
+      "layer": 0,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.04756774753332138,
+          "max_abs_vs_unpack": 0.00011444091796875
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.03335516154766083,
+          "max_abs_vs_unpack": 0.0001068115234375
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.03306400030851364,
+          "max_abs_vs_unpack": 0.0001068115234375
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0027814279310405254,
+          "max_abs_vs_unpack": 0.0001068115234375
+        }
+      }
+    },
+    {
+      "layer": 1,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.0663958340883255,
+          "max_abs_vs_unpack": 3.0517578125e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.05494668707251549,
+          "max_abs_vs_unpack": 3.814697265625e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.05217179283499718,
+          "max_abs_vs_unpack": 3.814697265625e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.003913292661309242,
+          "max_abs_vs_unpack": 3.814697265625e-05
+        }
+      }
+    },
+    {
+      "layer": 2,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.07369332760572433,
+          "max_abs_vs_unpack": 3.814697265625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.059905752539634705,
+          "max_abs_vs_unpack": 4.9591064453125e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.057419583201408386,
+          "max_abs_vs_unpack": 4.9591064453125e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.00428393529728055,
+          "max_abs_vs_unpack": 4.9591064453125e-05
+        }
+      }
+    },
+    {
+      "layer": 3,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.0656876415014267,
+          "max_abs_vs_unpack": 0.037109375
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.05557616055011749,
+          "max_abs_vs_unpack": 0.03125
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.042584046721458435,
+          "max_abs_vs_unpack": 0.037109375
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0037010880187153816,
+          "max_abs_vs_unpack": 0.03125
+        }
+      }
+    },
+    {
+      "layer": 4,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08541687577962875,
+          "max_abs_vs_unpack": 2.86102294921875e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0713871493935585,
+          "max_abs_vs_unpack": 2.288818359375e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07186275720596313,
+          "max_abs_vs_unpack": 2.288818359375e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005043394863605499,
+          "max_abs_vs_unpack": 2.288818359375e-05
+        }
+      }
+    },
+    {
+      "layer": 5,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08531036972999573,
+          "max_abs_vs_unpack": 2.47955322265625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07228615880012512,
+          "max_abs_vs_unpack": 2.193450927734375e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07252631336450577,
+          "max_abs_vs_unpack": 2.193450927734375e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0049945698119699955,
+          "max_abs_vs_unpack": 2.193450927734375e-05
+        }
+      }
+    },
+    {
+      "layer": 6,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08657607436180115,
+          "max_abs_vs_unpack": 3.62396240234375e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0730033740401268,
+          "max_abs_vs_unpack": 2.765655517578125e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0734320729970932,
+          "max_abs_vs_unpack": 2.765655517578125e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005101249553263187,
+          "max_abs_vs_unpack": 2.765655517578125e-05
+        }
+      }
+    },
+    {
+      "layer": 7,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08619027584791183,
+          "max_abs_vs_unpack": 3.814697265625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07151861488819122,
+          "max_abs_vs_unpack": 3.147125244140625e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07167121767997742,
+          "max_abs_vs_unpack": 3.147125244140625e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0050457497127354145,
+          "max_abs_vs_unpack": 3.147125244140625e-05
+        }
+      }
+    },
+    {
+      "layer": 8,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08354628086090088,
+          "max_abs_vs_unpack": 2.09808349609375e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07021446526050568,
+          "max_abs_vs_unpack": 3.24249267578125e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07061972469091415,
+          "max_abs_vs_unpack": 3.24249267578125e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0048488834872841835,
+          "max_abs_vs_unpack": 3.24249267578125e-05
+        }
+      }
+    },
+    {
+      "layer": 9,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08470780402421951,
+          "max_abs_vs_unpack": 3.4332275390625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07138476520776749,
+          "max_abs_vs_unpack": 3.4332275390625e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07146658003330231,
+          "max_abs_vs_unpack": 3.4332275390625e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.004955010022968054,
+          "max_abs_vs_unpack": 3.4332275390625e-05
+        }
+      }
+    },
+    {
+      "layer": 10,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08760909736156464,
+          "max_abs_vs_unpack": 3.0517578125e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07374437898397446,
+          "max_abs_vs_unpack": 2.384185791015625e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0744008794426918,
+          "max_abs_vs_unpack": 2.384185791015625e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005164616741240025,
+          "max_abs_vs_unpack": 2.384185791015625e-05
+        }
+      }
+    },
+    {
+      "layer": 11,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08768530189990997,
+          "max_abs_vs_unpack": 4.00543212890625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07240936160087585,
+          "max_abs_vs_unpack": 2.002716064453125e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07299993187189102,
+          "max_abs_vs_unpack": 2.002716064453125e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.00514445872977376,
+          "max_abs_vs_unpack": 2.6702880859375e-05
+        }
+      }
+    },
+    {
+      "layer": 12,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08582500368356705,
+          "max_abs_vs_unpack": 2.47955322265625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07248026877641678,
+          "max_abs_vs_unpack": 4.38690185546875e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07289024442434311,
+          "max_abs_vs_unpack": 4.38690185546875e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005063354969024658,
+          "max_abs_vs_unpack": 4.38690185546875e-05
+        }
+      }
+    },
+    {
+      "layer": 13,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.06643018126487732,
+          "max_abs_vs_unpack": 0.000244140625
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.05690944939851761,
+          "max_abs_vs_unpack": 0.0006103515625
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.041979484260082245,
+          "max_abs_vs_unpack": 0.000244140625
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0040197004564106464,
+          "max_abs_vs_unpack": 0.0006103515625
+        }
+      }
+    },
+    {
+      "layer": 14,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08739075064659119,
+          "max_abs_vs_unpack": 3.814697265625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07376737147569656,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07373132556676865,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005181200336664915,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        }
+      }
+    },
+    {
+      "layer": 15,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08948776870965958,
+          "max_abs_vs_unpack": 5.14984130859375e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07506278902292252,
+          "max_abs_vs_unpack": 4.9591064453125e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07496927678585052,
+          "max_abs_vs_unpack": 4.9591064453125e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005297750700265169,
+          "max_abs_vs_unpack": 4.9591064453125e-05
+        }
+      }
+    },
+    {
+      "layer": 16,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08382461965084076,
+          "max_abs_vs_unpack": 5.7220458984375e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.06983964145183563,
+          "max_abs_vs_unpack": 5.340576171875e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.06962443143129349,
+          "max_abs_vs_unpack": 5.340576171875e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.004966043401509523,
+          "max_abs_vs_unpack": 5.340576171875e-05
+        }
+      }
+    },
+    {
+      "layer": 17,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08801092207431793,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07361145317554474,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0734405443072319,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005226676817983389,
+          "max_abs_vs_unpack": 4.57763671875e-05
+        }
+      }
+    },
+    {
+      "layer": 18,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08986984193325043,
+          "max_abs_vs_unpack": 3.4332275390625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07509725540876389,
+          "max_abs_vs_unpack": 2.86102294921875e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.074940025806427,
+          "max_abs_vs_unpack": 2.86102294921875e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005302781704813242,
+          "max_abs_vs_unpack": 2.86102294921875e-05
+        }
+      }
+    },
+    {
+      "layer": 19,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.0870397612452507,
+          "max_abs_vs_unpack": 9.5367431640625e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07259013503789902,
+          "max_abs_vs_unpack": 7.62939453125e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07164432108402252,
+          "max_abs_vs_unpack": 7.62939453125e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005094659049063921,
+          "max_abs_vs_unpack": 7.62939453125e-05
+        }
+      }
+    },
+    {
+      "layer": 20,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.09176191687583923,
+          "max_abs_vs_unpack": 4.38690185546875e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07661847770214081,
+          "max_abs_vs_unpack": 0.000110626220703125
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0768992230296135,
+          "max_abs_vs_unpack": 0.000110626220703125
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005454447120428085,
+          "max_abs_vs_unpack": 0.000110626220703125
+        }
+      }
+    },
+    {
+      "layer": 21,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.09062759578227997,
+          "max_abs_vs_unpack": 7.2479248046875e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07564874738454819,
+          "max_abs_vs_unpack": 5.340576171875e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07564394921064377,
+          "max_abs_vs_unpack": 5.340576171875e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005336652509868145,
+          "max_abs_vs_unpack": 5.340576171875e-05
+        }
+      }
+    },
+    {
+      "layer": 22,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.09229805320501328,
+          "max_abs_vs_unpack": 0.00011444091796875
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07662763446569443,
+          "max_abs_vs_unpack": 0.00012969970703125
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07627993077039719,
+          "max_abs_vs_unpack": 0.00012969970703125
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005419235210865736,
+          "max_abs_vs_unpack": 0.00012969970703125
+        }
+      }
+    },
+    {
+      "layer": 23,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.0875459685921669,
+          "max_abs_vs_unpack": 0.0001068115234375
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0732271820306778,
+          "max_abs_vs_unpack": 9.1552734375e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07268992811441422,
+          "max_abs_vs_unpack": 9.1552734375e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005132787395268679,
+          "max_abs_vs_unpack": 9.1552734375e-05
+        }
+      }
+    },
+    {
+      "layer": 24,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08891750872135162,
+          "max_abs_vs_unpack": 0.00011444091796875
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0748908743262291,
+          "max_abs_vs_unpack": 0.0001068115234375
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07465094327926636,
+          "max_abs_vs_unpack": 0.0001068115234375
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005190464202314615,
+          "max_abs_vs_unpack": 0.0001068115234375
+        }
+      }
+    },
+    {
+      "layer": 25,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.09028493613004684,
+          "max_abs_vs_unpack": 6.866455078125e-05
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07580449432134628,
+          "max_abs_vs_unpack": 9.918212890625e-05
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07584530860185623,
+          "max_abs_vs_unpack": 9.918212890625e-05
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.00528632802888751,
+          "max_abs_vs_unpack": 9.918212890625e-05
+        }
+      }
+    },
+    {
+      "layer": 26,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08518162369728088,
+          "max_abs_vs_unpack": 0.000244140625
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07148023694753647,
+          "max_abs_vs_unpack": 0.0001983642578125
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07064501196146011,
+          "max_abs_vs_unpack": 0.0001983642578125
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005026189610362053,
+          "max_abs_vs_unpack": 0.0001983642578125
+        }
+      }
+    },
+    {
+      "layer": 27,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.09861413389444351,
+          "max_abs_vs_unpack": 0.000457763671875
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.08364497870206833,
+          "max_abs_vs_unpack": 0.00048828125
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07412168383598328,
+          "max_abs_vs_unpack": 0.00048828125
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005765354726463556,
+          "max_abs_vs_unpack": 0.00048828125
+        }
+      }
+    },
+    {
+      "layer": 28,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.08699218928813934,
+          "max_abs_vs_unpack": 0.00054931640625
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07343115657567978,
+          "max_abs_vs_unpack": 0.000335693359375
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.07146353274583817,
+          "max_abs_vs_unpack": 0.000335693359375
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.005162240006029606,
+          "max_abs_vs_unpack": 0.000335693359375
+        }
+      }
+    },
+    {
+      "layer": 29,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.06840597838163376,
+          "max_abs_vs_unpack": 0.0018310546875
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.057360876351594925,
+          "max_abs_vs_unpack": 0.00146484375
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.04442514106631279,
+          "max_abs_vs_unpack": 0.00146484375
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.00404535885900259,
+          "max_abs_vs_unpack": 0.00146484375
+        }
+      }
+    },
+    {
+      "layer": 30,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.05626494809985161,
+          "max_abs_vs_unpack": 0.00341796875
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.047483790665864944,
+          "max_abs_vs_unpack": 0.00341796875
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.0346522256731987,
+          "max_abs_vs_unpack": 0.00341796875
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.0033694906160235405,
+          "max_abs_vs_unpack": 0.00341796875
+        }
+      }
+    },
+    {
+      "layer": 31,
+      "shape": [
+        960,
+        2560
+      ],
+      "int8_rows": 240,
+      "fp16_bytes": 4915200,
+      "calibration_tokens": 94,
+      "held_out_tokens": 85,
+      "results": {
+        "int4": {
+          "bytes": 1382400,
+          "compression_vs_fp16": 3.5555555555555554,
+          "relative_l2": 0.03142830729484558,
+          "max_abs_vs_unpack": 0.017578125
+        },
+        "weight_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.025820165872573853,
+          "max_abs_vs_unpack": 0.0185546875
+        },
+        "activation_ranked": {
+          "bytes": 1693440,
+          "compression_vs_fp16": 2.9024943310657596,
+          "relative_l2": 0.018456151708960533,
+          "max_abs_vs_unpack": 0.0185546875
+        },
+        "int8": {
+          "bytes": 2611200,
+          "compression_vs_fp16": 1.8823529411764706,
+          "relative_l2": 0.001955037470906973,
+          "max_abs_vs_unpack": 0.0185546875
+        }
+      }
+    }
+  ],
+  "mean_layer_relative_l2": {
+    "int4": 0.08083089499268681,
+    "weight_ranked": 0.06753528153058141,
+    "activation_ranked": 0.06510036200052127,
+    "int8": 0.004758544688229449
+  },
+  "activation_wins_vs_weight": 21
+}
