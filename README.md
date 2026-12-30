@@ -19,6 +19,24 @@ python -m quantforge.calibration --model "$MODEL" --layer 0 --fraction 0.25
 python -m quantforge.calibration --model "$MODEL" --all-layers --fraction 0.25
 ```
 
+## Fused mixed-precision matvec
+
+The [mixed Metal kernel](quantforge/mixed.metal) assigns one SIMD group to a packed row. All lanes in that group read the same bit width. The constructor inverts the row permutation once. Each group writes its reduced scalar directly to the original output position. This replaces two independent matvec launches, concatenation and a gather. The batched perplexity evaluator still uses MLX's native quantized matrix multiplication.
+
+```sh
+python -m quantforge.compare --repeats 120 --seed 42 > kernels.json
+```
+
+[Raw latencies](results/kernels-m3-pro.json) use synthetic FP16 inputs, a group size of 64 and 25% INT8 rows selected by weight error. Each pair uses identical packed weights. The benchmark checks output agreement before timing, warms up six times, rotates the starting implementation and synchronizes each invocation. It excludes setup, including packing and permutation inversion. Times are median microseconds per vector on an M3 Pro.
+
+| Matrix | Separate paths | Fused | Median reduction | Fused p95 |
+| --- | ---: | ---: | ---: | ---: |
+| 960 × 2560 | 182.2 µs | 156.9 µs | 13.9% | 391.4 µs |
+| 2560 × 960 | 154.1 µs | 129.3 µs | 16.1% | 164.2 µs |
+| 4096 × 4096 | 335.9 µs | 313.4 µs | 6.7% | 533.4 µs |
+
+The optional [row-tiling kernel](quantforge/tiled.metal) reuses each activation vector across rows for homogeneous INT4 or INT8 weights. Try `matrix(x, tile=2)` with a `MetalMatrix`. The comparison includes tiles of 1, 2, 4 and 8 rows, the original implementation (tile 0) and native MLX. Tiling did not consistently improve performance, so tile 0 remains the default. At 4096 × 4096, the default INT4 path took 289.6 µs versus 232.7 µs for native MLX. The table above compares two mixed-precision implementations only. It does not establish an end-to-end language model speedup.
+
 ## Next-token quality across 224 quantized projections
 
 [Measured results](results/quality-m3-pro.json) on SmolLM2 360M Instruct, Apple M3 Pro. The evaluation scores the first 4,096 next-token predictions from an excerpt of the [WikiText-2 raw test split](https://huggingface.co/datasets/Salesforce/wikitext). Lower perplexity is better.
@@ -51,7 +69,7 @@ python -m quantforge.quality --model "$MODEL" --text .models/wiki.txt --tokens 4
 
 For each row, [calibration](quantforge/mixed.py) computes how much squared output error is saved by replacing its INT4 version with INT8. With equal-width rows, sorting by this improvement minimizes total calibration error for an exact row count. This only guarantees optimal selection on the calibration samples for the two fixed quantizers. The weight-only baseline scores residual weights without activations.
 
-The two row groups run through separate Metal kernels. A 32-bit index per output restores the original order. Reported storage includes this index, scales, offsets and packed weights. The [experiment](quantforge/calibration.py) uses six calibration prompts and five held-out prompts, with identical FP16 inputs across variants.
+The fused Metal path processes both row groups in one kernel. A 32-bit index per output restores the original order. Reported storage includes this index, scales, offsets and packed weights. The [experiment](quantforge/calibration.py) uses six calibration prompts and five held-out prompts, with identical FP16 inputs across variants.
 
 ### SmolLM2 360M results
 
@@ -73,7 +91,7 @@ At the same storage budget, activation ranking reduced the mean error by 3.6% re
 
 [The Metal kernel](quantforge/matvec.metal) assigns one 32-lane SIMD group per output row. Each lane unpacks adjacent values, multiplies by a float16 activation vector and accumulates in float32. The SIMD reduction writes one float32 output per row. No full dequantized matrix is created on this path.
 
-## M3 Pro smoke test
+## Earlier M3 Pro smoke test
 
 4096 × 4096 synthetic normal weights, group size 64, seed 42. Both quantized implementations read identical packed data. Times are median microseconds per synchronized operation after five warm-ups, with 100 timed samples in alternating order. They include dispatch and synchronization overhead. Packing and transfers are excluded.
 
@@ -84,4 +102,4 @@ At the same storage budget, activation ranking reduced the mean error by 3.6% re
 
 [Full samples](results/m3-pro.json) distinguish two errors. The last column measures relative L2 error against the original dense weights with float32 arithmetic. The custom kernel itself differed from an unpacked quantized reference by less than 0.00003% relative L2 in both cases. These are single-vector measurements. They do not measure language model quality or end-to-end speed.
 
-The INT4 kernel trails native quantized MLX. The small INT8 lead needs more runs and shapes before drawing conclusions. Next experiments should vary SIMD groups per threadgroup, input reuse and vectorized loading. CUDA and automatic precision selection across layers remain future work.
+The INT4 kernel trails native quantized MLX. The small INT8 lead needs more runs and shapes before drawing conclusions. CUDA and automatic precision selection across layers remain future work.

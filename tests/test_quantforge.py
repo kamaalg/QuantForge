@@ -40,3 +40,31 @@ def test_fused_matvec(bits, group):
     expected = q.unpack() @ x.astype(np.float32)
     np.testing.assert_allclose(np.array(matrix(mx.array(x))), expected, atol=1e-4)
     np.testing.assert_allclose(np.array(matrix.native(mx.array(x))), expected, atol=0.05)
+
+
+@pytest.mark.parametrize("bits", [4, 8])
+@pytest.mark.parametrize("tile", [1, 2, 4, 8])
+@pytest.mark.parametrize("rows,cols,group", [(1, 32, 32), (19, 320, 64), (33, 1152, 128)])
+def test_tiled_kernel_handles_tail_rows_and_columns(bits, tile, rows, cols, group):
+    import mlx.core as mx
+    from quantforge.metal import MetalMatrix
+
+    rng = np.random.default_rng(10)
+    w = rng.normal(size=(rows, cols))
+    w[0, :group] = -1.25
+    q = pack(w, bits, group)
+    x = rng.normal(size=cols).astype(np.float16)
+    got = MetalMatrix(q)(mx.array(x), tile=tile)
+    np.testing.assert_allclose(np.array(got), q.unpack() @ x.astype(np.float32),
+                               atol=1e-4, rtol=1e-5)
+
+
+def test_tiled_offset_activation():
+    import mlx.core as mx
+    from quantforge.metal import MetalMatrix
+
+    rng = np.random.default_rng(31)
+    packed = pack(rng.normal(size=(11, 64)), 4, 64)
+    x = rng.normal(size=65).astype(np.float16)
+    y = MetalMatrix(packed)(mx.array(x)[1:], tile=2)
+    np.testing.assert_allclose(np.array(y), packed.unpack() @ x[1:].astype(np.float32), atol=1e-4)

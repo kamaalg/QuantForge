@@ -68,3 +68,27 @@ def test_calibration_restores_layers_on_failure():
         list(collect(model, None, [0, 1]))
     assert layers[0].mlp.down_proj is dense
     assert layers[1].mlp.down_proj is packed
+
+
+@pytest.mark.parametrize("group", [32, 64, 128])
+@pytest.mark.parametrize("high_rows", [1, 7, 16])
+def test_fused_mixed_matches_two_dispatches(group, high_rows):
+    import mlx.core as mx
+    from quantforge.metal import MixedMetalMatrix
+
+    rng = np.random.default_rng(23)
+    weights = rng.normal(size=(17, 5*group))
+    mixed = calibrate(weights, high_rows, group=group)
+    op = MixedMetalMatrix(mixed)
+    vector = mx.array(rng.normal(size=5*group).astype(np.float16))
+    split = mx.concatenate([op.low(vector), op.high(vector)])[mx.array(mixed.restore)]
+    np.testing.assert_allclose(np.array(op(vector)), np.array(split), atol=1e-5, rtol=1e-5)
+
+
+def test_invalid_output_order_is_rejected():
+    from dataclasses import replace
+    from quantforge.metal import MixedMetalMatrix
+
+    packed = calibrate(np.ones((4, 64)), 1)
+    with pytest.raises(ValueError, match="permutation"):
+        MixedMetalMatrix(replace(packed, restore=np.array([0, 1, 1, 3])))
