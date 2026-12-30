@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quantforge"
-version = "0.2.0"
+version = "0.3.0"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=2.0", "mlx>=0.30"]
@@ -14,6 +14,7 @@ test = ["pytest>=8"]
 calibration = ["mlx-lm>=0.30"]
 
 [project.scripts]
+quantforge-quality = "quantforge.quality:main"
 quantforge-calibrate = "quantforge.calibration:main"
 quantforge = "quantforge.__main__:main"
 

@@ -1,6 +1,6 @@
 # QuantForge
 
-Groupwise affine quantization and fused Metal matrix-vector kernels for batch-one inference. The optional calibration tool allocates a fixed INT8 row budget using observed model activations.
+Groupwise affine quantization and fused Metal matrix-vector kernels for batch-one inference. The optional calibration tool allocates a fixed INT8 row budget using observed model activations. [FluxInfer](https://github.com/kamaalg/FluxInfer) includes an integration check for the single-vector Metal kernel.
 
 ## Run on Apple Silicon
 
@@ -17,6 +17,34 @@ MODEL=.models/SmolLM2-360M-Instruct
 hf download mlx-community/SmolLM2-360M-Instruct --revision 5d5e6fee5beb5d4d4d85e2203ef23e1230a9aac7 --local-dir "$MODEL"
 python -m quantforge.calibration --model "$MODEL" --layer 0 --fraction 0.25
 python -m quantforge.calibration --model "$MODEL" --all-layers --fraction 0.25
+```
+
+## Next-token quality across 224 quantized projections
+
+[Measured results](results/quality-m3-pro.json) on SmolLM2 360M Instruct, Apple M3 Pro. The evaluation scores the first 4,096 next-token predictions from an excerpt of the [WikiText-2 raw test split](https://huggingface.co/datasets/Salesforce/wikitext). Lower perplexity is better.
+
+| Weights | Parameter MB | Perplexity | Top-1 accuracy |
+| --- | ---: | ---: | ---: |
+| Dense | 723.64 | 21.50 | 41.75% |
+| INT4 | 271.44 | 25.09 | 39.04% |
+| 25% INT8 by weight error | 311.87 | 24.13 | 39.65% |
+| 25% INT8 by activation error | 311.87 | 23.32 | 40.04% |
+| INT8 | 428.73 | 21.48 | 41.55% |
+
+At the same size, activation ranking reduced perplexity by 3.34% relative to weight ranking. It used 56.9% fewer parameter bytes than dense and lost 1.71 percentage points of top-1 accuracy. The INT8 and dense scores are very close. This small excerpt cannot establish a general advantage for INT8.
+
+[The evaluator](quantforge/quality.py) replaces the four attention and three feed-forward projections in every transformer block together. It retains the original embedding, tied output head and normalization parameters. It uses MLX batched quantized multiplication on QuantForge-packed matrices and restores row order on device. The separate single-vector Metal benchmark below measures a different execution path. MB counts parameter arrays in decimal units, including row indices, excluding temporary buffers and the evaluation harness's retained dense copy.
+
+Six separate calibration prompts determine row assignments. Each evaluation block receives at most 256 input tokens with one additional target token. The next block starts with that last token and a fresh context. No special tokens are added. Perplexity is the exponential of summed cross-entropy divided by the number of scored transitions.
+
+### Reproduce the quality measurement
+
+After setup, fetch the first 100 test rows into the ignored model directory. The extraction script checks the exact UTF-8 content against the recorded SHA-256. The raw text is excluded from this repository.
+
+```sh
+curl -fsSL 'https://datasets-server.huggingface.co/rows?dataset=Salesforce%2Fwikitext&config=wikitext-2-raw-v1&split=test&offset=0&length=100' -o .models/wikirows.json
+python examples/prepare_wikitext.py .models/wikirows.json .models/wiki.txt
+python -m quantforge.quality --model "$MODEL" --text .models/wiki.txt --tokens 4096 --block 256
 ```
 
 ## Mixed precision
@@ -37,7 +65,7 @@ The [full evaluation](results/all-layers-m3-pro.json) measures all 32 MLP down p
 | 25% INT8 by activation error | 1,693,440 | 6.51% |
 | INT8 | 2,611,200 | 0.48% |
 
-At the same storage budget, activation ranking reduced the mean error by 3.6% relative to weight ranking and won on 21 of 32 projections. Each mixed matrix used 65.5% less storage than FP16. The [first projection](results/calibration-m3-pro.json) is also available separately. These measurements do not capture accumulated error across layers, full-model memory use, generation speed or perplexity.
+At the same storage budget, activation ranking reduced the mean error by 3.6% relative to weight ranking and won on 21 of 32 projections. Each mixed matrix used 65.5% less storage than FP16. The [first projection](results/calibration-m3-pro.json) is also available separately. These isolated measurements do not capture accumulated error across layers, full-model memory use, generation speed or perplexity.
 
 ## Format and kernel
 
