@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+.models/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+build/
+dist/
+
+.env
+*.safetensors
+*.gguf
